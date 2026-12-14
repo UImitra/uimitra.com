@@ -25,11 +25,12 @@ function ServiceRoute() {
   return <Service />;
 }
 
-export default function App() {
+/** helmetContext is passed only by the build-time prerender (src/entry-server.tsx) to read each page's head tags. */
+export default function App({ helmetContext }: { helmetContext?: object }) {
   const location = useLocation();
 
   return (
-    <HelmetProvider>
+    <HelmetProvider context={helmetContext}>
       <ToneProvider>
         <SmoothScroll>
           <ScrollToTop />

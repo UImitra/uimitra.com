@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { compression } from 'vite-plugin-compression2';
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     react(),
     compression({
@@ -15,9 +15,12 @@ export default defineConfig({
       exclude: [/\.(br)$/, /\.(gz)$/],
     }),
   ],
+  // react-helmet-async ships CommonJS; bundle it into the prerender build so named imports work
+  ssr: { noExternal: ['react-helmet-async'] },
   build: {
     rollupOptions: {
-      output: {
+      // vendor chunks only for the browser build; the prerender (SSR) build keeps react external
+      output: isSsrBuild ? {} : {
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
           'motion-vendor': ['framer-motion', 'lenis'],
@@ -34,4 +37,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

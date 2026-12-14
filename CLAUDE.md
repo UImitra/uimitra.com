@@ -28,6 +28,10 @@ npx eslint src                           # 9 pre-existing warnings are known, er
 npm run build                            # production build to dist/
 ```
 
+## Prerender (SEO, added 2026-12-14)
+
+`npm run build` = client build, then an SSR build of `src/entry-server.tsx`, then `scripts/prerender.mjs`, which writes `dist/<route>/index.html` for every URL in `public/sitemap.xml` with the page's real content and its own title, description, canonical and OG tags (from `<Seo>`). Netlify serves those files before the SPA fallback. Without it, crawlers saw 44 characters and every page's canonical pointed to the home page. Add new routes to `public/sitemap.xml` or they stay unprerendered. A route that fails to render keeps the SPA shell and logs `prerender skipped`.
+
 ## Layout
 
 ```
